@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Rimba Cilik - Game IPA Kelas 4 SD</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .game-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 25px;
+      padding: 25px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+      border: 6px solid #FFD54F;
+      text-align: center;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FFF9C4;
+      padding: 12px 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border: 2px solid #FBC02D;
+    }
+    .score-badge {
+      font-size: 18px;
+      font-weight: bold;
+      color: #F57F17;
+    }
+    .mascot-box {
+      background: #E8F5E9;
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 2px dashed #4CAF50;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: left;
+    }
+    .mascot-icon { font-size: 50px; }
+    .mascot-text { font-size: 16px; color: #1B5E20; line-height: 1.4; }
+    h1 { color: #2E7D32; margin-top: 0; font-size: 26px; }
+    h2 { color: #1565C0; font-size: 20px; }
+    .btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 8px;
+      box-shadow: 0 4px 0 #2E7D32;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: translateY(4px); box-shadow: none; }
+    .btn:disabled { background: #BDBDBD; box-shadow: none; cursor: not-allowed; }
+    .btn-orange { background: #FF9800; box-shadow: 0 4px 0 #E65100; }
+    .btn-blue { background: #2196F3; box-shadow: 0 4px 0 #0D47A1; }
+    .btn-purple { background: #9C27B0; box-shadow: 0 4px 0 #4A148C; }
+    
+    .level-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .card-item {
+      background: #F1F8E9;
+      border: 3px solid #8BC34A;
+      border-radius: 15px;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px auto;
+      max-width: 300px;
+    }
+    .chain-box {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .chain-slot {
+      background: #E3F2FD;
+      border: 2px dashed #1976D2;
+      padding: 10px 15px;
+      border-radius: 12px;
+      min-width: 110px;
+      font-weight: bold;
+      color: #0D47A1;
+    }
+    .badge-list { margin-top: 10px; font-size: 14px; color: #555; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="game-container">
+  <div class="header">
+    <div><strong>🌲 Rimba Cilik</strong></div>
+    <div class="score-badge">⭐ Bintang: <span id="score">0</span></div>
+  </div>
+
+  <div class="mascot-box">
+    <div class="mascot-icon">🦉</div>
+    <div class="mascot-text" id="hooty-msg">
+      Halo Petualang! Aku <strong>Hooty</strong>. Ayo pelajari ekosistem dan selamatkan hutan bersama-sama!
+    </div>
+  </div>
+
+  <!-- MENU UTAMA -->
+  <div id="screen-menu">
+    <h1>Pilih Misi Petualanganmu</h1>
+    <div class="level-grid">
+      <button class="btn" onclick="startLevel(1)">🌱 Level 1: Biotik & Abiotik</button>
+      <button class="btn btn-blue" id="btn-lvl2" onclick="startLevel(2)" disabled>🔒 Level 2: Rantai Makanan</button>
+      <button class="btn btn-orange" id="btn-lvl3" onclick="startLevel(3)" disabled>🔒 Level 3: Penjaga Bumi</button>
